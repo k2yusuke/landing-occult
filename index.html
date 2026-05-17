@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神秘世界への扉 ｜ 神霊教</title>
+<meta name="description" content="世に偶然は一つだになし、万有一切超科学的原理によって生ず — 神霊教">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cormorant+Unicase:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════
+     RESET
+  ═══════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  /* ═══════════════════════════════════════════════
+     TOKENS
+  ═══════════════════════════════════════════════ */
+  :root {
+    /* — Ink / Void — */
+    --ink-void:    #050510;
+    --ink-night:   #0a0a1c;
+    --ink-deep:    #0e0e22;
+    --ink-veil:    #14142c;
+    --ink-card:    #181838;
+    /* — Gold (antique leaf) — */
+    --gold:        #c9a96e;
+    --gold-light:  #e8c879;
+    --gold-pale:   #f4dfa3;
+    --gold-deep:   #8a7440;
+    --gold-glow:   rgba(232,200,121,0.32);
+    --gold-faint:  rgba(201,169,110,0.16);
+    /* — Purple veil — */
+    --purple:      rgba(58,22,108,0.55);
+    --purple-deep: rgba(38,12,72,0.85);
+    /* — Silver — */
+    --silver:      #b8bccc;
+    --silver-ash:  #8c8ea0;
+    /* — Bone / Paper — */
+    --bone:        #efe7d3;
+    --bone-dim:    #b8ad95;
+    --bone-mute:   #6f6651;
+    /* — Lines — */
+    --hair:        rgba(201,169,110,0.22);
+    --hair-strong: rgba(232,200,121,0.55);
+    /* — Type — */
+    --serif-jp:    'Shippori Mincho', 'Yu Mincho', serif;
+    --serif-lt:    'Cormorant Garamond', 'Cormorant Unicase', Georgia, serif;
+    --unicase:     'Cormorant Unicase', 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* ═══════════════════════════════════════════════
+     BASE
+  ═══════════════════════════════════════════════ */
+  body {
+    background: var(--ink-void);
+    color: var(--bone);
+    font-family: var(--serif-jp);
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.03em;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Selection */
+  ::selection { background: var(--gold); color: var(--ink-void); }
+
+  /* ═══════════════════════════════════════════════
+     BACKGROUND LAYERS
+  ═══════════════════════════════════════════════ */
+  .bg-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  /* Deep nebula radial */
+  .bg-nebula {
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 12%, var(--purple) 0%, transparent 62%),
+      radial-gradient(ellipse 40% 30% at 12% 88%, rgba(201,169,110,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 35% 25% at 88% 70%, rgba(80,40,140,0.18) 0%, transparent 65%),
+      linear-gradient(180deg, var(--ink-void) 0%, var(--ink-night) 60%, var(--ink-void) 100%);
+  }
+
+  /* Star field */
+  #stars { overflow: hidden; }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d,4s) ease-in-out infinite var(--dl,0s);
+    opacity: 0;
+  }
+  .star.gold { background: var(--gold-pale); box-shadow: 0 0 6px var(--gold-glow); }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50%      { opacity: var(--op,0.7); transform: scale(1); }
+  }
+
+  /* Shooting star */
+  .shooting-star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    opacity: 0;
+    animation: shoot 14s linear infinite;
+    animation-delay: var(--sdl, 0s);
+  }
+  .shooting-star::before {
+    content: ''; position: absolute;
+    right: 0; top: 0;
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold-light) 60%, #fff 100%);
+    transform-origin: right center;
+  }
+  @keyframes shoot {
+    0%   { transform: translate(-20vw, 0) rotate(-18deg); opacity: 0; }
+    2%   { opacity: 0.9; }
+    8%   { opacity: 0; transform: translate(60vw, -20vh) rotate(-18deg); }
+    100% { transform: translate(60vw, -20vh) rotate(-18deg); opacity: 0; }
+  }
+
+  /* Constellation (faint stroke svg) */
+  .constellation { position: absolute; opacity: 0.16; }
+  .constellation line { stroke: var(--gold-light); stroke-width: 0.4; }
+  .constellation circle { fill: var(--gold-pale); }
+
+  /* Grain overlay */
+  .bg-grain {
+    z-index: 2;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.7  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/></svg>");
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+  }
+
+  /* Central vertical axis (spine of the mystical) */
+  .spine {
+    position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      var(--gold-faint) 8%,
+      var(--gold-faint) 92%,
+      transparent 100%);
+    pointer-events: none; z-index: 0;
+    transform: translateX(-50%);
+    opacity: 0.6;
+  }
+
+  /* ═══════════════════════════════════════════════
+     LAYOUT
+  ═══════════════════════════════════════════════ */
+  main { position: relative; z-index: 3; }
+  .section {
+    position: relative;
+    padding: 140px 28px;
+    z-index: 3;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .container--wide { max-width: 920px; }
+
+  /* ═══════════════════════════════════════════════
+     SVG SYMBOL UTILS
+  ═══════════════════════════════════════════════ */
+  .glyph { display: inline-block; vertical-align: middle; }
+  .glyph-stroke {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ═══════════════════════════════════════════════
+     ORNAMENTAL DIVIDER
+  ═══════════════════════════════════════════════ */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px;
+    margin: 0 auto;
+    color: var(--gold);
+  }
+  .ornament .ornament-line {
+    flex: 1; max-width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-deep) 30%, var(--gold) 70%, transparent);
+  }
+  .ornament .ornament-line.r {
+    background: linear-gradient(270deg, transparent, var(--gold-deep) 30%, var(--gold) 70%, transparent);
+  }
+  .ornament .ornament-mark {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    opacity: 0.95;
+  }
+  .ornament.tight { gap: 12px; }
+  .ornament.tight .ornament-line { max-width: 80px; }
+
+  /* ═══════════════════════════════════════════════
+     TYPOGRAPHY — utility
+  ═══════════════════════════════════════════════ */
+  .latin-label {
+    font-family: var(--serif-lt);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-indent: 0.55em;
+  }
+
+  .eyebrow {
+    font-family: var(--unicase);
+    font-size: 0.74rem;
+    letter-spacing: 0.42em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    text-indent: 0.42em;
+  }
+
+  .sec-title {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.55rem, 3.6vw, 2.1rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: center;
+    margin: 22px 0 14px;
+    line-height: 1.55;
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 28px var(--gold-glow);
+  }
+  .sec-sub {
+    font-family: var(--serif-jp);
+    font-size: clamp(0.84rem, 1.9vw, 0.94rem);
+    color: var(--bone-mute);
+    text-align: center;
+    margin-bottom: 64px;
+    line-height: 2.1;
+    letter-spacing: 0.06em;
+  }
+  .sec-sub em {
+    font-style: normal; color: var(--bone-dim);
+  }
+
+  /* Highlight inline */
+  .hl {
+    color: var(--gold-light);
+    font-weight: 600;
+    text-shadow: 0 0 16px var(--gold-glow);
+    letter-spacing: 0.04em;
+    background: linear-gradient(180deg, transparent 60%, rgba(201,169,110,0.08) 60%, rgba(201,169,110,0.08) 100%);
+    padding: 0 2px;
+  }
+
+  /* Fade reveal */
+  .fade { opacity: 0; transform: translateY(36px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .fade.on { opacity: 1; transform: none; }
+  .fade-delay-1 { transition-delay: 0.15s; }
+  .fade-delay-2 { transition-delay: 0.3s; }
+  .fade-delay-3 { transition-delay: 0.45s; }
+
+  /* ════════════════════════════════════════════════════════════════════
+     HERO
+  ════════════════════════════════════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 28px 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Hero giant mandala backdrop */
+  .hero-mandala {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: min(880px, 110vw);
+    aspect-ratio: 1/1;
+    transform: translate(-50%, -50%);
+    opacity: 0.10;
+    pointer-events: none;
+    z-index: 0;
+    animation: mandalaSpin 220s linear infinite;
+  }
+  .hero-mandala-inner {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: min(440px, 80vw);
+    aspect-ratio: 1/1;
+    transform: translate(-50%, -50%);
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+    animation: mandalaSpin 140s linear infinite reverse;
+  }
+  @keyframes mandalaSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+
+  /* Hero sigil — composite */
+  .hero-sigil {
+    width: 132px; height: 132px;
+    margin: 0 auto 36px;
+    position: relative;
+    filter: drop-shadow(0 0 28px var(--gold-glow)) drop-shadow(0 0 60px rgba(232,200,121,0.18));
+    animation: sigilFloat 7s ease-in-out infinite;
+  }
+  @keyframes sigilFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .hero-sigil .ring-outer { animation: sigilSpin 90s linear infinite; transform-origin: center; }
+  .hero-sigil .ring-inner { animation: sigilSpin 60s linear infinite reverse; transform-origin: center; }
+  @keyframes sigilSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .hero-label {
+    font-family: var(--unicase);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.62em;
+    color: var(--gold);
+    margin-bottom: 36px;
+    text-indent: 0.62em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+
+  .hero-title {
+    font-family: var(--serif-jp);
+    font-size: clamp(2.2rem, 6.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    margin-bottom: 8px;
+    text-indent: 0.18em;
+    background: linear-gradient(140deg, #fff8ec 0%, var(--gold-pale) 35%, var(--gold-light) 52%, #fff8ec 80%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(232,200,121,0.32));
+    position: relative;
+  }
+
+  .hero-title-sub {
+    display: block;
+    font-family: var(--serif-jp);
+    font-weight: 400;
+    font-size: clamp(0.85rem, 1.6vw, 0.98rem);
+    color: var(--bone-dim);
+    -webkit-text-fill-color: var(--bone-dim);
+    letter-spacing: 0.22em;
+    margin-top: 18px;
+    text-indent: 0.22em;
+    filter: none;
+  }
+
+  .hero-rule {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 38px auto 32px;
+  }
+
+  .hero-sub {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+    font-weight: 500;
+    color: var(--bone);
+    margin-bottom: 64px;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+  }
+
+  /* LINE CTA — framed */
+  .cta-frame {
+    display: inline-block;
+    padding: 14px;
+    position: relative;
+  }
+  .cta-frame::before,
+  .cta-frame::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border: 1px solid var(--gold);
+    opacity: 0.85;
+  }
+  .cta-frame::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .cta-frame::after  { bottom: 0; right: 0; border-left: none; border-top: none; }
+  .cta-frame .frame-tl, .cta-frame .frame-br { display: none; }
+
+  .btn-line {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #06c755 0%, #05b94c 50%, #048a3a 100%);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--serif-jp);
+    font-size: 1rem; font-weight: 500;
+    padding: 18px 46px;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+    border: 1px solid rgba(232,200,121,0.4);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4) inset,
+      0 0 36px rgba(6,199,85,0.32),
+      0 0 60px rgba(232,200,121,0.14),
+      0 8px 28px rgba(0,0,0,0.55);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .btn-line::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+  }
+  .btn-line:hover::before { transform: translateX(100%); }
+  .btn-line:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4) inset,
+      0 0 56px rgba(6,199,85,0.55),
+      0 0 100px rgba(232,200,121,0.22),
+      0 14px 38px rgba(0,0,0,0.65);
+  }
+  .btn-line .line-icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .hero-note {
+    margin-top: 22px;
+    font-family: var(--serif-jp);
+    font-size: 0.72rem;
+    color: var(--bone-mute);
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    color: var(--bone-mute);
+    font-family: var(--unicase);
+    font-size: 0.62rem;
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;
+    text-transform: uppercase;
+    animation: bob 2.6s ease-in-out infinite;
+    z-index: 3;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.8; }
+    50%      { transform: translateX(-50%) translateY(8px); opacity: 1; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     OPENING
+  ════════════════════════════════════════════════════════════════════ */
+  #opening {
+    background: linear-gradient(180deg, var(--ink-void) 0%, var(--ink-night) 100%);
+  }
+  .opening-text {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.08rem, 2.5vw, 1.28rem);
+    font-weight: 400;
+    line-height: 2.4;
+    color: var(--bone);
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     PROBLEMS
+  ════════════════════════════════════════════════════════════════════ */
+  #problems { background: var(--ink-night); }
+
+  .prob-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin: 24px 0 56px;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  .prob-card {
+    padding: 36px 14px;
+    text-align: center;
+    border-right: 1px solid var(--hair);
+    transition: background 0.45s ease, transform 0.45s ease;
+    position: relative;
+    cursor: default;
+  }
+  .prob-card:last-child { border-right: none; }
+  .prob-card::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid transparent;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    pointer-events: none;
+  }
+  .prob-card:hover {
+    background: radial-gradient(circle at 50% 40%, rgba(201,169,110,0.08), transparent 70%);
+  }
+  .prob-card:hover::before {
+    border-color: var(--gold-faint);
+    box-shadow: inset 0 0 24px rgba(232,200,121,0.08);
+  }
+  .prob-icon {
+    width: 44px; height: 44px;
+    margin: 0 auto 16px;
+    color: var(--gold-light);
+    filter: drop-shadow(0 0 10px var(--gold-glow));
+  }
+  .prob-label {
+    font-family: var(--serif-jp);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--bone);
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+    line-height: 1.7;
+  }
+  .prob-label small {
+    display: block;
+    font-family: var(--unicase);
+    font-size: 0.62rem;
+    color: var(--gold-deep);
+    letter-spacing: 0.32em;
+    margin-top: 6px;
+    font-weight: 400;
+    text-indent: 0.32em;
+  }
+  .prob-close {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+    font-weight: 500;
+    text-align: center;
+    line-height: 2.3;
+    color: var(--bone);
+    letter-spacing: 0.08em;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     TESTIMONIALS
+  ════════════════════════════════════════════════════════════════════ */
+  #testimonials {
+    background: linear-gradient(180deg, var(--ink-night) 0%, var(--ink-void) 100%);
+  }
+  .test-list {
+    list-style: none;
+    display: flex; flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+    counter-reset: testimony;
+  }
+  .test-item {
+    counter-increment: testimony;
+    display: grid;
+    grid-template-columns: 60px 1fr 24px;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 12px;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--serif-jp);
+    font-size: 1.02rem;
+    font-weight: 400;
+    line-height: 1.95;
+    color: var(--bone);
+    letter-spacing: 0.06em;
+    transition: background 0.4s ease, padding 0.4s ease;
+    position: relative;
+  }
+  .test-item:first-child { border-top: 1px solid var(--hair); }
+  .test-item::before {
+    content: counter(testimony, decimal-leading-zero);
+    font-family: var(--serif-lt);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-align: center;
+    opacity: 0.85;
+  }
+  .test-item .test-mark {
+    width: 18px; height: 18px;
+    color: var(--gold-light);
+    opacity: 0.7;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .test-item:hover {
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.05), transparent);
+    padding-left: 22px;
+  }
+  .test-item:hover .test-mark {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+  .test-note {
+    margin-top: 40px;
+    text-align: center;
+    font-family: var(--serif-jp);
+    font-size: 0.72rem;
+    color: var(--bone-mute);
+    letter-spacing: 0.12em;
+    font-style: normal;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     QUOTE — illuminated manuscript
+  ════════════════════════════════════════════════════════════════════ */
+  #quote {
+    padding: 160px 28px;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(58,22,108,0.55) 0%, transparent 70%),
+      var(--ink-void);
+    position: relative;
+  }
+  .quote-frame {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 50px;
+    text-align: center;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    background: linear-gradient(180deg,
+      rgba(20,20,44,0.4) 0%,
+      rgba(38,12,72,0.25) 50%,
+      rgba(20,20,44,0.4) 100%);
+  }
+  .quote-frame::before,
+  .quote-frame::after {
+    content: '';
+    position: absolute;
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+  }
+  .quote-frame::before {
+    top: -1px; left: -1px;
+    border-right: none; border-bottom: none;
+  }
+  .quote-frame::after {
+    bottom: -1px; right: -1px;
+    border-left: none; border-top: none;
+  }
+  .quote-corner {
+    position: absolute;
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+  }
+  .quote-corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .quote-corner.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+
+  .quote-mark-svg {
+    width: 56px; height: 56px;
+    margin: 0 auto 24px;
+    color: var(--gold);
+    opacity: 0.85;
+  }
+  .quote-body {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.28rem, 3.2vw, 1.7rem);
+    font-weight: 700;
+    line-height: 2.3;
+    color: var(--bone);
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    text-shadow: 0 0 30px rgba(232,200,121,0.15);
+    padding: 8px 0 24px;
+  }
+  .quote-attr {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-family: var(--unicase);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+  .quote-attr::before, .quote-attr::after {
+    content: ''; width: 30px; height: 1px;
+    background: var(--gold-deep);
+  }
+  .quote-desc {
+    margin-top: 64px;
+    text-align: center;
+    font-family: var(--serif-jp);
+    font-size: clamp(0.92rem, 2.1vw, 1.04rem);
+    color: var(--bone-dim);
+    line-height: 2.2;
+    letter-spacing: 0.08em;
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+  }
+  .quote-desc .hl { font-weight: 500; }
+
+  /* ════════════════════════════════════════════════════════════════════
+     SIGNS
+  ════════════════════════════════════════════════════════════════════ */
+  #signs { background: var(--ink-night); }
+
+  .signs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: 56px;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  .sign-card {
+    padding: 44px 16px 40px;
+    text-align: center;
+    font-family: var(--serif-jp);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--bone);
+    line-height: 1.95;
+    letter-spacing: 0.12em;
+    border-right: 1px solid var(--hair);
+    transition: background 0.5s ease;
+    position: relative;
+  }
+  .sign-card:last-child { border-right: none; }
+  .sign-card::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    pointer-events: none;
+  }
+  .sign-card:hover {
+    background: radial-gradient(circle at 50% 35%, rgba(201,169,110,0.1), transparent 70%);
+  }
+  .sign-card:hover::after {
+    border-color: var(--gold-faint);
+    box-shadow: inset 0 0 30px rgba(232,200,121,0.1);
+  }
+  .sign-sym {
+    width: 50px; height: 50px;
+    margin: 0 auto 22px;
+    color: var(--gold-light);
+    display: block;
+    filter: drop-shadow(0 0 14px var(--gold-glow));
+  }
+  .sign-label {
+    font-family: var(--serif-jp);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.75;
+  }
+  .sign-label small {
+    display: block;
+    font-family: var(--unicase);
+    font-size: 0.6rem;
+    color: var(--gold-deep);
+    letter-spacing: 0.36em;
+    margin-top: 8px;
+    font-weight: 400;
+    text-indent: 0.36em;
+  }
+  .signs-close {
+    text-align: center;
+    font-family: var(--serif-jp);
+    font-size: clamp(1.04rem, 2.5vw, 1.2rem);
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 22px var(--gold-glow);
+  }
+  .signs-close em {
+    color: var(--bone);
+    font-style: normal;
+    font-weight: 400;
+    display: block;
+    margin-top: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     CTA FINAL — temple gate
+  ════════════════════════════════════════════════════════════════════ */
+  #cta {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 70%, rgba(58,22,108,0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 0%, rgba(232,200,121,0.08), transparent 70%),
+      var(--ink-void);
+    padding: 180px 28px 160px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-portal {
+    width: 240px;
+    margin: 0 auto 50px;
+    opacity: 0.92;
+    filter: drop-shadow(0 0 30px var(--gold-glow));
+  }
+  .cta-title {
+    font-family: var(--serif-jp);
+    font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.22em;
+    margin-bottom: 28px;
+    text-shadow: 0 0 32px var(--gold-glow);
+    text-indent: 0.22em;
+  }
+  .cta-body {
+    font-family: var(--serif-jp);
+    font-size: clamp(1rem, 2.4vw, 1.16rem);
+    font-weight: 400;
+    color: var(--bone-dim);
+    line-height: 2.4;
+    letter-spacing: 0.1em;
+    max-width: 600px;
+    margin: 0 auto 64px;
+  }
+
+  .btn-line-lg {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: linear-gradient(135deg, #06c755 0%, #05b94c 50%, #048a3a 100%);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--serif-jp);
+    font-size: 1.1rem; font-weight: 500;
+    padding: 22px 56px;
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+    border: 1px solid rgba(232,200,121,0.5);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4) inset,
+      0 0 50px rgba(6,199,85,0.42),
+      0 0 100px rgba(232,200,121,0.2),
+      0 12px 36px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .btn-line-lg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+  }
+  .btn-line-lg:hover::before { transform: translateX(100%); }
+  .btn-line-lg:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4) inset,
+      0 0 80px rgba(6,199,85,0.62),
+      0 0 130px rgba(232,200,121,0.3),
+      0 18px 50px rgba(0,0,0,0.7);
+  }
+  .btn-line-lg .line-icon { width: 26px; height: 26px; flex-shrink: 0; }
+
+  .cta-disc {
+    margin-top: 26px;
+    font-family: var(--serif-jp);
+    font-size: 0.72rem;
+    color: var(--bone-mute);
+    letter-spacing: 0.18em;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     FOOTER
+  ════════════════════════════════════════════════════════════════════ */
+  footer {
+    background: #04040c;
+    border-top: 1px solid var(--gold-faint);
+    padding: 48px 24px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+  }
+  .footer-sigil {
+    width: 22px; height: 22px;
+    margin: 0 auto 16px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  footer p {
+    font-family: var(--serif-jp);
+    font-size: 0.72rem;
+    color: var(--bone-mute);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     RESPONSIVE
+  ════════════════════════════════════════════════════════════════════ */
+  @media (max-width: 720px) {
+    .section { padding: 100px 22px; }
+    #quote { padding: 120px 22px; }
+    #cta { padding: 130px 22px 110px; }
+
+    .prob-grid {
+      grid-template-columns: repeat(2, 1fr);
+      border-left: 1px solid var(--hair);
+      border-right: 1px solid var(--hair);
+    }
+    .prob-card {
+      border-right: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      padding: 28px 10px;
+    }
+    .prob-card:nth-child(2n) { border-right: none; }
+    .prob-card:nth-last-child(-n+1):nth-child(odd) {
+      grid-column: 1 / -1;
+      border-right: none;
+    }
+
+    .signs-grid {
+      grid-template-columns: repeat(2, 1fr);
+      border-left: 1px solid var(--hair);
+      border-right: 1px solid var(--hair);
+    }
+    .sign-card {
+      border-right: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .sign-card:nth-child(2n) { border-right: none; }
+    .sign-card:nth-last-child(-n+2) { border-bottom: none; }
+
+    .quote-frame { padding: 50px 28px; }
+    .test-item { grid-template-columns: 44px 1fr 18px; gap: 14px; padding: 18px 6px; }
+    .test-item::before { font-size: 1.1rem; }
+
+    .btn-line, .btn-line-lg { padding: 18px 28px; font-size: 0.95rem; }
+    .btn-line-lg { padding: 20px 32px; font-size: 1rem; }
+
+    .hero-title { letter-spacing: 0.14em; text-indent: 0.14em; }
+    .hero-sub { letter-spacing: 0.08em; text-indent: 0.08em; }
+
+    .spine { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-sigil { width: 108px; height: 108px; }
+    .cta-portal { width: 180px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SVG SYMBOL DEFINITIONS
+═══════════════════════════════════════════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Hero composite sigil: outer zodiac ring + hexagram + central eye -->
+    <symbol id="sig-hero" viewBox="0 0 132 132">
+      <g class="ring-outer" stroke="currentColor" fill="none" stroke-width="0.8" stroke-linecap="round">
+        <circle cx="66" cy="66" r="62" opacity="0.85"/>
+        <circle cx="66" cy="66" r="56" opacity="0.4"/>
+        <!-- 12 zodiac tick marks -->
+        <g opacity="0.9">
+          <line x1="66" y1="4" x2="66" y2="14"/>
+          <line x1="66" y1="118" x2="66" y2="128"/>
+          <line x1="4" y1="66" x2="14" y2="66"/>
+          <line x1="118" y1="66" x2="128" y2="66"/>
+        </g>
+        <g opacity="0.6" stroke-width="0.6">
+          <line x1="35" y1="12" x2="38" y2="20"/>
+          <line x1="94" y1="112" x2="97" y2="120"/>
+          <line x1="12" y1="35" x2="20" y2="38"/>
+          <line x1="112" y1="94" x2="120" y2="97"/>
+          <line x1="97" y1="12" x2="94" y2="20"/>
+          <line x1="38" y1="112" x2="35" y2="120"/>
+          <line x1="12" y1="97" x2="20" y2="94"/>
+          <line x1="112" y1="38" x2="120" y2="35"/>
+        </g>
+      </g>
+      <g class="ring-inner" stroke="currentColor" fill="none" stroke-width="0.9" stroke-linecap="round">
+        <!-- Hexagram (Star of David) -->
+        <polygon points="66,26 92,72 40,72" opacity="0.85"/>
+        <polygon points="66,106 40,60 92,60" opacity="0.85"/>
+        <circle cx="66" cy="66" r="22" opacity="0.6" stroke-width="0.6"/>
+      </g>
+      <!-- Central eye -->
+      <g stroke="currentColor" fill="none" stroke-width="1">
+        <path d="M52 66 Q66 56 80 66 Q66 76 52 66 Z" fill="currentColor" fill-opacity="0.05"/>
+        <circle cx="66" cy="66" r="4" fill="currentColor"/>
+        <circle cx="66" cy="66" r="1.4" fill="#050510"/>
+      </g>
+      <g fill="currentColor" opacity="0.85">
+        <circle cx="66" cy="4" r="1.2"/>
+        <circle cx="66" cy="128" r="1.2"/>
+        <circle cx="4" cy="66" r="1.2"/>
+        <circle cx="128" cy="66" r="1.2"/>
+      </g>
+    </symbol>
+
+    <!-- Mandala outer -->
+    <symbol id="mandala-outer" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="200" cy="200" r="198"/>
+        <circle cx="200" cy="200" r="180"/>
+        <circle cx="200" cy="200" r="150"/>
+        <circle cx="200" cy="200" r="120"/>
+        <!-- 24 spokes -->
+        <g opacity="0.6">
+          <line x1="200" y1="20" x2="200" y2="380"/>
+          <line x1="20" y1="200" x2="380" y2="200"/>
+          <line x1="73" y1="73" x2="327" y2="327"/>
+          <line x1="327" y1="73" x2="73" y2="327"/>
+        </g>
+        <g opacity="0.35">
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(22.5 200 200)"/>
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(45 200 200)"/>
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(67.5 200 200)"/>
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(112.5 200 200)"/>
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(135 200 200)"/>
+          <line x1="200" y1="20" x2="200" y2="380" transform="rotate(157.5 200 200)"/>
+        </g>
+        <!-- Lotus petals -->
+        <g opacity="0.55">
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(45 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(90 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(135 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(180 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(225 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(270 200 200)"/>
+          <path d="M200 50 Q220 100 200 150 Q180 100 200 50 Z" transform="rotate(315 200 200)"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- Mandala inner -->
+    <symbol id="mandala-inner" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="0.6">
+        <circle cx="100" cy="100" r="98"/>
+        <circle cx="100" cy="100" r="76"/>
+        <circle cx="100" cy="100" r="50"/>
+        <circle cx="100" cy="100" r="22"/>
+        <!-- Hexagram -->
+        <polygon points="100,18 167,134 33,134" opacity="0.7"/>
+        <polygon points="100,182 33,66 167,66" opacity="0.7"/>
+      </g>
+    </symbol>
+
+    <!-- Ornament marks -->
+    <symbol id="orn-diamond" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 4 L32 18 L18 32 L4 18 Z"/>
+        <circle cx="18" cy="18" r="3" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="orn-hexagram" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="20" cy="20" r="18" opacity="0.5"/>
+        <polygon points="20,6 33,28 7,28"/>
+        <polygon points="20,34 7,12 33,12"/>
+        <circle cx="20" cy="20" r="1.6" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="orn-eye" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="20,4 36,32 4,32"/>
+        <ellipse cx="20" cy="24" rx="11" ry="6"/>
+        <circle cx="20" cy="24" r="3" fill="currentColor"/>
+      </g>
+    </symbol>
+    <symbol id="orn-pentagram" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="20" cy="20" r="18" opacity="0.5"/>
+        <polygon points="20,4 25,16 38,16 27,24 31,36 20,28 9,36 13,24 2,16 15,16"/>
+      </g>
+    </symbol>
+    <symbol id="orn-sunmoon" viewBox="0 0 50 30">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="15" cy="15" r="8"/>
+        <g stroke-width="0.8">
+          <line x1="15" y1="3" x2="15" y2="6"/>
+          <line x1="15" y1="24" x2="15" y2="27"/>
+          <line x1="3" y1="15" x2="6" y2="15"/>
+          <line x1="24" y1="15" x2="27" y2="15"/>
+        </g>
+        <path d="M40 7 A8 8 0 1 0 40 23 A6 6 0 1 1 40 7 Z" fill="currentColor" fill-opacity="0.4"/>
+      </g>
+    </symbol>
+
+    <!-- Problem glyphs -->
+    <!-- 健康 — Caduceus simplified (rod with two serpents) -->
+    <symbol id="gly-health" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="4" x2="22" y2="40"/>
+        <path d="M22 10 Q14 14 22 20 Q30 26 22 32 Q14 36 22 40"/>
+        <path d="M22 10 Q30 14 22 20 Q14 26 22 32 Q30 36 22 40"/>
+        <path d="M16 6 L22 4 L28 6 L26 10 L22 8 L18 10 Z" fill="currentColor" fill-opacity="0.3"/>
+        <circle cx="22" cy="20" r="1.2" fill="currentColor"/>
+      </g>
+    </symbol>
+    <!-- 経済 — Ouroboros (serpent eating tail = stagnation cycle) -->
+    <symbol id="gly-economic" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="22" cy="22" r="16" stroke-dasharray="2 3"/>
+        <path d="M22 6 Q34 10 38 22 Q34 34 22 38 Q10 34 6 22 Q10 10 22 6" stroke-dasharray="none"/>
+        <path d="M20 8 L18 4 L24 5 L23 9 Z" fill="currentColor"/>
+        <circle cx="21" cy="6.5" r="0.8" fill="#050510"/>
+        <path d="M19 9 L21 11" stroke-width="0.8"/>
+      </g>
+    </symbol>
+    <!-- 対人 — Vesica piscis / two interlocking circles -->
+    <symbol id="gly-people" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="15" cy="22" r="13"/>
+        <circle cx="29" cy="22" r="13"/>
+        <path d="M22 12 L22 32" stroke-dasharray="1.5 2.5" opacity="0.6"/>
+      </g>
+    </symbol>
+    <!-- 未来 — Hourglass + Saturn glyph hybrid -->
+    <symbol id="gly-future" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="10" y1="4" x2="34" y2="4"/>
+        <line x1="10" y1="40" x2="34" y2="40"/>
+        <path d="M12 4 Q12 16 22 22 Q32 28 32 40"/>
+        <path d="M32 4 Q32 16 22 22 Q12 28 12 40"/>
+        <circle cx="22" cy="22" r="1.4" fill="currentColor"/>
+        <path d="M22 22 L22 14" stroke-width="0.8" opacity="0.8"/>
+      </g>
+    </symbol>
+    <!-- 死 — Inverted triangle (water/death) with falling drop -->
+    <symbol id="gly-death" viewBox="0 0 44 44">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6,10 38,10 22,38"/>
+        <line x1="10" y1="16" x2="34" y2="16" opacity="0.55"/>
+        <circle cx="22" cy="22" r="2.4"/>
+        <path d="M22 6 L22 9" stroke-width="0.8"/>
+        <path d="M22 26 Q19 30 22 33 Q25 30 22 26 Z" fill="currentColor" fill-opacity="0.7"/>
+      </g>
+    </symbol>
+
+    <!-- Sign glyphs -->
+    <!-- ひらめき — lightning sigil in circle -->
+    <symbol id="gly-spark" viewBox="0 0 50 50">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="25" cy="25" r="22" opacity="0.6"/>
+        <path d="M28 8 L18 26 L25 26 L22 42 L34 22 L27 22 L30 8 Z" fill="currentColor" fill-opacity="0.85" stroke="none"/>
+        <g opacity="0.5" stroke-width="0.8">
+          <line x1="8" y1="25" x2="12" y2="25"/>
+          <line x1="38" y1="25" x2="42" y2="25"/>
+        </g>
+      </g>
+    </symbol>
+    <!-- 直観 — All-seeing eye in triangle -->
+    <symbol id="gly-eye" viewBox="0 0 50 50">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="25,5 45,40 5,40"/>
+        <line x1="5" y1="40" x2="45" y2="40"/>
+        <ellipse cx="25" cy="30" rx="13" ry="7"/>
+        <circle cx="25" cy="30" r="3.5" fill="currentColor"/>
+        <circle cx="25" cy="30" r="1" fill="#050510"/>
+        <g stroke-width="0.6" opacity="0.6">
+          <line x1="25" y1="20" x2="25" y2="22"/>
+          <line x1="13" y1="22" x2="15" y2="24"/>
+          <line x1="37" y1="22" x2="35" y2="24"/>
+        </g>
+      </g>
+    </symbol>
+    <!-- 偶然 — Lemniscate (infinity) refined -->
+    <symbol id="gly-infinity" viewBox="0 0 50 50">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="25" cy="25" r="22" opacity="0.6" stroke-width="0.8"/>
+        <path d="M14 25 Q14 16 22 25 Q30 34 36 25 Q36 16 28 25 Q20 34 14 25 Z"/>
+        <circle cx="25" cy="25" r="1.4" fill="currentColor"/>
+      </g>
+    </symbol>
+    <!-- 感覚 — Wave / water alchemical (▽) with ripples -->
+    <symbol id="gly-wave" viewBox="0 0 50 50">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="25,8 43,40 7,40" opacity="0.9"/>
+        <path d="M11 30 Q17 26 23 30 Q29 34 35 30 Q39 27 41 30"/>
+        <path d="M14 36 Q19 33 24 36 Q29 39 34 36" opacity="0.7"/>
+        <path d="M17 24 Q21 22 25 24 Q29 26 33 24" opacity="0.5"/>
+      </g>
+    </symbol>
+
+    <!-- Quote opening mark (Latin guillemet style) -->
+    <symbol id="quote-mark" viewBox="0 0 56 56">
+      <g fill="currentColor" opacity="0.85">
+        <path d="M14 18 Q14 12 22 12 L22 16 Q18 16 18 20 L22 20 L22 30 L14 30 Z"/>
+        <path d="M30 18 Q30 12 38 12 L38 16 Q34 16 34 20 L38 20 L38 30 L30 30 Z"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1" opacity="0.6">
+        <line x1="4" y1="44" x2="52" y2="44"/>
+        <circle cx="28" cy="44" r="2" fill="currentColor"/>
+      </g>
+    </symbol>
+
+    <!-- Testimonial bullet mark -->
+    <symbol id="test-mark" viewBox="0 0 20 20">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <line x1="10" y1="2" x2="10" y2="18"/>
+        <line x1="2" y1="10" x2="18" y2="10"/>
+        <circle cx="10" cy="10" r="2.6" fill="currentColor"/>
+      </g>
+    </symbol>
+
+    <!-- Portal / temple gate -->
+    <symbol id="portal" viewBox="0 0 240 240">
+      <g fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Outer arch -->
+        <path d="M30 220 L30 130 Q30 30 120 30 Q210 30 210 130 L210 220" opacity="0.85"/>
+        <path d="M44 220 L44 132 Q44 44 120 44 Q196 44 196 132 L196 220" opacity="0.5"/>
+        <!-- Inner sanctum -->
+        <path d="M70 220 L70 140 Q70 80 120 80 Q170 80 170 140 L170 220" opacity="0.7"/>
+        <!-- Threshold lines -->
+        <line x1="20" y1="220" x2="220" y2="220" stroke-width="1.2"/>
+        <line x1="20" y1="225" x2="220" y2="225" opacity="0.5"/>
+        <!-- Keystone hexagram -->
+        <g transform="translate(120 75)">
+          <polygon points="0,-16 14,8 -14,8" opacity="0.9"/>
+          <polygon points="0,16 -14,-8 14,-8" opacity="0.9"/>
+          <circle cx="0" cy="0" r="2" fill="currentColor"/>
+        </g>
+        <!-- Inner eye -->
+        <g transform="translate(120 150)">
+          <ellipse cx="0" cy="0" rx="16" ry="9"/>
+          <circle cx="0" cy="0" r="4" fill="currentColor"/>
+          <circle cx="0" cy="0" r="1.3" fill="#050510"/>
+        </g>
+        <!-- Pillar ornaments -->
+        <g opacity="0.6">
+          <circle cx="30" cy="170" r="3"/>
+          <circle cx="210" cy="170" r="3"/>
+          <line x1="30" y1="180" x2="30" y2="210" stroke-width="0.6"/>
+          <line x1="210" y1="180" x2="210" y2="210" stroke-width="0.6"/>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- Footer small pentacle -->
+    <symbol id="foot-sigil" viewBox="0 0 22 22">
+      <g fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="10"/>
+        <polygon points="11,2 13.5,8.5 20,8.5 14.7,12.5 16.7,19 11,15 5.3,19 7.3,12.5 2,8.5 8.5,8.5"/>
+      </g>
+    </symbol>
+
+    <!-- LINE icon -->
+    <symbol id="line-icon" viewBox="0 0 48 48">
+      <path d="M24 4C12.95 4 4 11.82 4 21.4c0 5.89 3.3 11.1 8.34 14.48-.36 1.3-1.3 4.7-1.5 5.44-.24.9.33.89.69.65.28-.18 4.46-3.03 6.25-4.24.97.14 1.97.21 2.99.21 11.05 0 20-7.82 20-17.4C44 11.82 35.05 4 24 4z" fill="white"/>
+      <path d="M18 25.5v-8h2v6h4v2h-6zm7-8h2v8h-2v-8zm4 0h6v2h-4v1.5h4v2h-4V25h4v2h-6v-8zm-13 0h2v8h-2v-8z" fill="#06c755"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════════════════════════════════════════
+     BACKGROUND LAYERS
+═══════════════════════════════════════════════ -->
+<div class="bg-layer bg-nebula"></div>
+<div class="bg-layer" id="stars"></div>
+<div class="bg-layer" id="constellations">
+  <!-- Constellation 1 — top right -->
+  <svg class="constellation" style="top:8%; right:6%; width:220px; height:200px" viewBox="0 0 220 200">
+    <line x1="20" y1="40" x2="60" y2="60"/>
+    <line x1="60" y1="60" x2="100" y2="40"/>
+    <line x1="100" y1="40" x2="140" y2="80"/>
+    <line x1="140" y1="80" x2="180" y2="60"/>
+    <line x1="140" y1="80" x2="160" y2="140"/>
+    <line x1="60" y1="60" x2="80" y2="120"/>
+    <circle cx="20" cy="40" r="1.5"/>
+    <circle cx="60" cy="60" r="1.8"/>
+    <circle cx="100" cy="40" r="1.4"/>
+    <circle cx="140" cy="80" r="2"/>
+    <circle cx="180" cy="60" r="1.5"/>
+    <circle cx="160" cy="140" r="1.4"/>
+    <circle cx="80" cy="120" r="1.4"/>
+  </svg>
+  <!-- Constellation 2 — bottom left -->
+  <svg class="constellation" style="bottom:18%; left:4%; width:260px; height:220px" viewBox="0 0 260 220">
+    <line x1="30" y1="180" x2="80" y2="140"/>
+    <line x1="80" y1="140" x2="130" y2="160"/>
+    <line x1="130" y1="160" x2="180" y2="120"/>
+    <line x1="180" y1="120" x2="230" y2="160"/>
+    <line x1="80" y1="140" x2="100" y2="80"/>
+    <line x1="100" y1="80" x2="160" y2="60"/>
+    <circle cx="30" cy="180" r="1.5"/>
+    <circle cx="80" cy="140" r="1.8"/>
+    <circle cx="130" cy="160" r="1.5"/>
+    <circle cx="180" cy="120" r="2"/>
+    <circle cx="230" cy="160" r="1.5"/>
+    <circle cx="100" cy="80" r="1.5"/>
+    <circle cx="160" cy="60" r="1.5"/>
+  </svg>
+</div>
+<div class="spine"></div>
+<div class="bg-layer bg-grain"></div>
+
+<main>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════════ -->
+<section id="hero" class="section">
+  <!-- Backdrop mandalas -->
+  <svg class="hero-mandala" aria-hidden="true" style="color: var(--gold);">
+    <use href="#mandala-outer"/>
+  </svg>
+  <svg class="hero-mandala-inner" aria-hidden="true" style="color: var(--gold-light);">
+    <use href="#mandala-inner"/>
+  </svg>
+
+  <div class="hero-inner">
+    <svg class="hero-sigil" style="color: var(--gold);" aria-hidden="true">
+      <use href="#sig-hero"/>
+    </svg>
+
+    <p class="hero-label">Shinrei&middot;Kyo</p>
+
+    <h1 class="hero-title">
+      神秘世界への扉
+      <span class="hero-title-sub">— あなたの常識を超える体験・その先の世界へ —</span>
+    </h1>
+
+    <div class="hero-rule"></div>
+
+    <p class="hero-sub">「奇蹟」と呼ばれる未知の力に、触れたことがありますか？</p>
+
+    <!-- LINE CTA -->
+    <div class="cta-frame">
+      <a href="#" class="btn-line">
+        <svg class="line-icon" aria-hidden="true"><use href="#line-icon"/></svg>
+        公式LINEに登録する（無料）
+      </a>
+    </div>
+
+    <p class="hero-note">※ 強引な勧誘は一切ありません</p>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     OPENING
+════════════════════════════════════════════════════════════════════ -->
+<section id="opening" class="section fade">
+  <div class="container">
+    <div class="ornament" style="margin-bottom: 56px;">
+      <span class="ornament-line"></span>
+      <span class="ornament-mark">
+        <svg width="36" height="36" style="color: var(--gold);" aria-hidden="true"><use href="#orn-diamond"/></svg>
+      </span>
+      <span class="ornament-line r"></span>
+    </div>
+
+    <p class="opening-text">
+      日常の悩み、障壁、限界…。<br>
+      それらすべてが<span class="hl">科学では説明できない力（法則）</span>によって<br>
+      解きほぐされるとしたら？<br><br>
+      神霊教では多くの人が、人生で<br>
+      <span class="hl">偶然では説明できない体験</span>をしています。
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     PROBLEMS
+════════════════════════════════════════════════════════════════════ -->
+<section id="problems" class="section fade">
+  <div class="container container--wide">
+    <div class="ornament tight" style="margin-bottom: 36px;">
+      <span class="ornament-line"></span>
+      <span class="ornament-mark">
+        <svg width="40" height="40" style="color: var(--gold);" aria-hidden="true"><use href="#orn-hexagram"/></svg>
+      </span>
+      <span class="ornament-line r"></span>
+    </div>
+
+    <p class="eyebrow">Capitulum I &middot; 兆 候</p>
+    <h2 class="sec-title">あなたに起きた悩みは "偶然" ではない</h2>
+    <p class="sec-sub">
+      それは単なる「不運」ではなく、<br>
+      <em>意識・運命の投影であり、変容と成長のための伏線です</em>
+    </p>
+
+    <div class="prob-grid">
+      <div class="prob-card">
+        <svg class="prob-icon" aria-hidden="true"><use href="#gly-health"/></svg>
+        <div class="prob-label">健康問題<small>Salus</small></div>
+      </div>
+      <div class="prob-card">
+        <svg class="prob-icon" aria-hidden="true"><use href="#gly-economic"/></svg>
+        <div class="prob-label">経済的停滞<small>Fortuna</small></div>
+      </div>
+      <div class="prob-card">
+        <svg class="prob-icon" aria-hidden="true"><use href="#gly-people"/></svg>
+        <div class="prob-label">対人関係の壁<small>Vinculum</small></div>
+      </div>
+      <div class="prob-card">
+        <svg class="prob-icon" aria-hidden="true"><use href="#gly-future"/></svg>
+        <div class="prob-label">未来への不安<small>Fatum</small></div>
+      </div>
+      <div class="prob-card">
+        <svg class="prob-icon" aria-hidden="true"><use href="#gly-death"/></svg>
+        <div class="prob-label">死への恐怖<small>Mors</small></div>
+      </div>
+    </div>
+
+    <p class="prob-close">
+      それを打ち破るヒントは、<br>
+      <span class="hl">あなた自身の "信じる力"</span> にあります。<br>
+      奇蹟の裏に存在する法則を理解することです。
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════════════════ -->
+<section id="testimonials" class="section fade">
+  <div class="container">
+    <div class="ornament tight" style="margin-bottom: 36px;">
+      <span class="ornament-line"></span>
+      <span class="ornament-mark">
+        <svg width="40" height="40" style="color: var(--gold);" aria-hidden="true"><use href="#orn-eye"/></svg>
+      </span>
+      <span class="ornament-line r"></span>
+    </div>
+
+    <p class="eyebrow">Capitulum II &middot; 証 言</p>
+    <h2 class="sec-title">体験者たちの "リアルな声"</h2>
+    <p class="sec-sub">
+      これらは単なる主観ではありません。<br>
+      <em>体験談として蓄積された "奇蹟" の実例です</em>
+    </p>
+
+    <ul class="test-list">
+      <li class="test-item">
+        <span>危機的な瞬間、理由もなく救われた</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>健康の悩みが奇跡的に改善した、劇的寛解</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>日常の感覚・感性が冴えたように感じる</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>意識が変わり、人生の見え方が変わった</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>無傷で手元に戻った遺失物</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>天分発揮、性格改善、潜在意識をも書き換える</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+      <li class="test-item">
+        <span>崇高な転生の体験</span>
+        <svg class="test-mark" aria-hidden="true"><use href="#test-mark"/></svg>
+      </li>
+    </ul>
+
+    <p class="test-note">— 体験談は個人の感想であり、効果・効能を保証するものではありません —</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     QUOTE — illuminated manuscript
+════════════════════════════════════════════════════════════════════ -->
+<section id="quote" class="section fade">
+  <div class="container">
+    <div class="quote-frame">
+      <span class="quote-corner tr"></span>
+      <span class="quote-corner bl"></span>
+
+      <svg class="quote-mark-svg" aria-hidden="true"><use href="#quote-mark"/></svg>
+
+      <blockquote class="quote-body">
+        世に偶然は一つだになし、<br>
+        万有一切超科学的原理によって生ず
+      </blockquote>
+
+      <p class="quote-attr">神霊教の教え</p>
+    </div>
+
+    <p class="quote-desc">
+      私たちの世界には、まだ科学で説明できない領域が存在します。<br>
+      神霊教では、こうした現象は「偶然」ではなく<br>
+      <span class="hl">宇宙の根本原理・神の力が作用している</span>と考えられています。
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SIGNS
+════════════════════════════════════════════════════════════════════ -->
+<section id="signs" class="section fade">
+  <div class="container container--wide">
+    <div class="ornament tight" style="margin-bottom: 36px;">
+      <span class="ornament-line"></span>
+      <span class="ornament-mark">
+        <svg width="40" height="40" style="color: var(--gold);" aria-hidden="true"><use href="#orn-pentagram"/></svg>
+      </span>
+      <span class="ornament-line r"></span>
+    </div>
+
+    <p class="eyebrow">Capitulum III &middot; 予 兆</p>
+    <h2 class="sec-title">あなたはすでに感じているはずです</h2>
+    <p class="sec-sub">説明できない感覚を、あなたも味わったことがありませんか？</p>
+
+    <div class="signs-grid">
+      <div class="sign-card">
+        <svg class="sign-sym" aria-hidden="true"><use href="#gly-spark"/></svg>
+        <div class="sign-label">突然の<br>ひらめき<small>Fulgur</small></div>
+      </div>
+      <div class="sign-card">
+        <svg class="sign-sym" aria-hidden="true"><use href="#gly-eye"/></svg>
+        <div class="sign-label">一瞬の<br>直観<small>Intuitus</small></div>
+      </div>
+      <div class="sign-card">
+        <svg class="sign-sym" aria-hidden="true"><use href="#gly-infinity"/></svg>
+        <div class="sign-label">不可思議な<br>偶然の一致<small>Synchronia</small></div>
+      </div>
+      <div class="sign-card">
+        <svg class="sign-sym" aria-hidden="true"><use href="#gly-wave"/></svg>
+        <div class="sign-label">言葉にできない<br>感覚の変化<small>Aqua Animi</small></div>
+      </div>
+    </div>
+
+    <p class="signs-close">
+      これらは単なる偶然ではありません。
+      <em>あなたはすでに、法則を垣間見ているのです。</em>
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     CTA FINAL — temple gate
+════════════════════════════════════════════════════════════════════ -->
+<section id="cta" class="section fade">
+  <div class="container">
+    <svg class="cta-portal" style="color: var(--gold);" aria-hidden="true">
+      <use href="#portal"/>
+    </svg>
+
+    <div class="ornament tight" style="margin-bottom: 28px;">
+      <span class="ornament-line"></span>
+      <span class="ornament-mark">
+        <svg width="50" height="30" style="color: var(--gold);" aria-hidden="true"><use href="#orn-sunmoon"/></svg>
+      </span>
+      <span class="ornament-line r"></span>
+    </div>
+
+    <p class="eyebrow">Ultima &middot; 扉 の 向 こ う</p>
+    <h2 class="cta-title">この先にあるもの</h2>
+    <p class="cta-body">
+      あなたの世界は、まだ見ぬ次元とつながっています。<br>
+      神霊教で説く精神世界で起きている意味や法則を知りたければ、<br>
+      まずは感じてみることからはじめてください。<br><br>
+      私たちの目的はただひとつ —<br>
+      あなたが、<span class="hl">自分自身の限界を超え、未知を体感し、その意味を知ること</span>。
+    </p>
+
+    <div class="cta-frame">
+      <a href="#" class="btn-line-lg">
+        <svg class="line-icon" aria-hidden="true"><use href="#line-icon"/></svg>
+        今すぐ公式LINEに登録する（無料）
+      </a>
+    </div>
+
+    <p class="cta-disc">※ 強引な勧誘は一切ありません　※ 登録は無料です</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════════════ -->
+<footer>
+  <svg class="footer-sigil" aria-hidden="true"><use href="#foot-sigil"/></svg>
+  <p>&copy; 神霊教 &nbsp;&middot;&nbsp; All Rights Reserved.</p>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SCRIPT
+════════════════════════════════════════════════════════════════════ -->
+<script>
+  /* ── Star field ── */
+  (function buildStars() {
+    const el = document.getElementById('stars');
+    if (!el) return;
+    const frag = document.createDocumentFragment();
+    const COUNT = 180;
+    for (let i = 0; i < COUNT; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const roll = Math.random();
+      const size = roll < 0.72 ? 1 : (roll < 0.95 ? 2 : 3);
+      const gold = roll > 0.92;
+      if (gold) s.classList.add('gold');
+      s.style.cssText =
+        `top:${Math.random()*100}%;` +
+        `left:${Math.random()*100}%;` +
+        `width:${size}px;height:${size}px;` +
+        `--d:${2.5 + Math.random()*5}s;` +
+        `--dl:${Math.random()*7}s;` +
+        `--op:${0.3 + Math.random()*0.7};`;
+      frag.appendChild(s);
+    }
+    /* Shooting stars */
+    for (let i = 0; i < 3; i++) {
+      const sh = document.createElement('div');
+      sh.className = 'shooting-star';
+      sh.style.cssText =
+        `top:${5 + Math.random()*40}%;` +
+        `left:0;` +
+        `--sdl:${i * 6 + Math.random()*3}s;`;
+      frag.appendChild(sh);
+    }
+    el.appendChild(frag);
+  })();
+
+  /* ── Scroll reveal ── */
+  (function setupReveal() {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('on');
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    );
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+  })();
+
+  /* ── Hero parallax (very subtle) ── */
+  (function setupParallax() {
+    const mandalaOuter = document.querySelector('.hero-mandala');
+    const mandalaInner = document.querySelector('.hero-mandala-inner');
+    const constellations = document.querySelectorAll('#constellations .constellation');
+    if (!mandalaOuter && !constellations.length) return;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (mandalaOuter) mandalaOuter.style.translate = `0 ${y * 0.08}px`;
+        if (mandalaInner) mandalaInner.style.translate = `0 ${y * 0.14}px`;
+        constellations.forEach((c, i) => {
+          c.style.translate = `0 ${y * (0.04 + i * 0.02)}px`;
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
